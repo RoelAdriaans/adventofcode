@@ -27,7 +27,7 @@ load_dotenv()
 @click.option(
     "--year",
     default=lambda: os.environ.get("AOC_YEAR", datetime.now().year),
-    type=click.IntRange(2016, 2025),
+    type=click.IntRange(2016, 2026),
     help="The year to run. Defaults to current year. Can be overriden in .env "
     "by using value AOC_YEAR",
 )

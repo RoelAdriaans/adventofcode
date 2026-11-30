@@ -22,9 +22,9 @@ if not (1 <= int_day_name <= 25):
     print(f"ERROR: day_name: {day_name} is not a valid day, must be between 1 and 25")
     sys.exit(1)
 
-if not (2015 <= int_year_name <= 2025):
+if not (2015 <= int_year_name <= 2026):
     print(
-        f"ERROR: day_name: {day_name} is not a valid day, must be between 2015 and 2025"
+        f"ERROR: day_name: {day_name} is not a valid day, must be between 2015 and 2026"
     )
     sys.exit(1)
 
