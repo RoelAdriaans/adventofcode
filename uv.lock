@@ -61,8 +61,8 @@ dev = [
     { name = "pytest-xdist", specifier = ">=3.8.0,<4" },
     { name = "python-dotenv", specifier = ">=1.2.4,<2" },
     { name = "ruff", specifier = ">=0.17.6" },
-    { name = "tox", specifier = ">=4.67.16,<5" },
-    { name = "tox-uv", specifier = ">=1.37.9" },
+    { name = "tox", specifier = ">=4.67.17,<5" },
+    { name = "tox-uv", specifier = ">=1.37.10" },
 ]
 
 [[package]]
