@@ -277,7 +277,7 @@ def parse_result(html_doc):
     # Parse the result, and print the first main.article
     soup = BeautifulSoup(html_doc, "html.parser")
     result = []
-    for m in soup.main:
+    for m in soup.main or []:
         # Skip empty sections or java scripts
         if m == "\n" or "<script>" in str(m):
             continue

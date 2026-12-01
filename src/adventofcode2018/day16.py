@@ -1,6 +1,7 @@
 import copy
 import re
 from abc import ABC, abstractmethod
+from typing import Any
 
 from adventofcode.utils.abstract import FileReaderSolution
 
@@ -301,6 +302,7 @@ class Day16:
                 return result
             else:
                 raise ValueError("Invalid regular match")
+        return []
 
     def match_registers(self, current_instruction, before_device, after_device):
         """Loop over all the instructions we have, and compare register before with
@@ -342,7 +344,7 @@ class Day16PartA(Day16, FileReaderSolution):
 
 
 class Day16PartB(Day16, FileReaderSolution):
-    def resolve_opcode_no_to_instruction(self, input_data: str) -> list[str]:
+    def resolve_opcode_no_to_instruction(self, input_data: str) -> dict[int, Any]:
         """
         Resolve the opcode with the instruction
 
@@ -352,7 +354,7 @@ class Day16PartB(Day16, FileReaderSolution):
         :return: List with opcode number as values and instruction as key.
         """
         blocks = input_data.split("\n\n")
-        opcode_to_instruction = {}
+        opcode_to_instruction: dict[int, dict[str, set]] = {}
         for opcode in range(16):
             opcode_to_instruction[opcode] = {
                 "valid": set(),

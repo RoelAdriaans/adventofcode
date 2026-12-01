@@ -40,6 +40,7 @@ class Day08:
                 current_node = self.nodes[current_node][1]
             if current_node.endswith("Z"):
                 return steps
+        raise RuntimeError("No end node found")
 
 
 class Day08PartA(Day08, FileReaderSolution):

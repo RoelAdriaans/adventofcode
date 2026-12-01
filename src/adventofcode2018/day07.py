@@ -4,11 +4,11 @@ from adventofcode.utils.abstract import FileReaderSolution
 
 
 class TimedNode:
-    name = None
+    name: str
     seconds_worked_on = 0
     seconds_to_work = 0
 
-    def __init__(self, name, extra_seconds=0):
+    def __init__(self, name: str, extra_seconds: int = 0):
         self.name = name
         # Compute home many seconds we have left
         self.seconds_to_work = ord(name) - ord("A") + extra_seconds + 1
@@ -28,13 +28,13 @@ class TimedNode:
 
 
 class Day07:
-    def __init__(self):
-        self.node_tree = {}
-        self.walked_nodes = []
-        self.nodes_worked_on = []
+    def __init__(self) -> None:
+        self.node_tree: dict[str, list[str]] = {}
+        self.walked_nodes: list[str] = []
+        self.nodes_worked_on: list[str] = []
 
     @staticmethod
-    def parse_string(input_string: str) -> (str, str):
+    def parse_string(input_string: str) -> tuple[str, str]:
         """
         Parse a string and return the in and out nodes.
         Example input:
@@ -49,14 +49,16 @@ class Day07:
             "(?P<after>[A-Z]) can begin."
         )
         matches = re.match(regex, input_string)
+        if matches is None:
+            raise ValueError(f"Invalid line: {input_string}")
         return matches["before"], matches["after"]
 
     @staticmethod
-    def parse_strings(input_strings) -> [tuple]:
+    def parse_strings(input_strings) -> list[tuple[str, str]]:
         """Parse strings into tuples"""
         return [Day07.parse_string(line) for line in input_strings]
 
-    def build_tree(self, nodes: [tuple]):
+    def build_tree(self, nodes: list[tuple[str, str]]):
         """Build a tree of the nodes in `nodes`.
         Nodes is a tuple in the pair (Before, After)
         """
@@ -69,7 +71,7 @@ class Day07:
             if node[1] not in self.node_tree:
                 self.node_tree[node[1]] = []
 
-    def get_parent(self, child: str) -> [str]:
+    def get_parent(self, child: str) -> list[str]:
         """Return the parent(s) of this child as a list"""
         parents = []
         for node, children in self.node_tree.items():
@@ -98,11 +100,11 @@ class Day07:
         while len(self.walked_nodes) < len(self.node_tree):
             # For a node to be ready, the parent needs to be in visited_nodes
             next_node = self.get_next_node()
-            self.walked_nodes.append(next_node)
+            self.walked_nodes.append(str(next_node))
 
         return "".join(self.walked_nodes)
 
-    def get_next_node(self):
+    def get_next_node(self) -> str | bool:
         valid_nodes = []
         for node in self.node_tree:
             if (
@@ -139,7 +141,7 @@ class Day07:
         work_nodes = {name: TimedNode(name, extra_time) for name in self.node_tree}
         # We start at second 0.
         # The first worker will start on the root_node
-        workers = [False for _ in range(num_workers)]
+        workers: list[TimedNode | None] = [None for _ in range(num_workers)]
 
         while len(self.walked_nodes) < len(self.node_tree):
             self.nodes_worked_on = [x.name for x in workers if x]
@@ -149,7 +151,7 @@ class Day07:
                     worker.work()
                     if worker.is_complete():
                         self.walked_nodes.append(worker.name)
-                        workers[idx] = False
+                        workers[idx] = None
             # All our workers have worked, or not. Let's see if there are any free
             # workers.
             for idx, worker in enumerate(workers):
@@ -158,7 +160,7 @@ class Day07:
                     # Check if we have a node we can assign to this worker:
                     free_node = self.get_next_node()
                     if free_node:
-                        workers[idx] = work_nodes[free_node]
+                        workers[idx] = work_nodes[str(free_node)]
                         self.nodes_worked_on = [x.name for x in workers if x]
 
             current_second += 1

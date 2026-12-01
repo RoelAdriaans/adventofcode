@@ -25,10 +25,11 @@ class Day02PartA(Day02, FileReaderSolution):
 
 
 class Day02PartB(Day02, FileReaderSolution):
-    def check_valid(self, line: str) -> bool:
+    @staticmethod
+    def check_valid(line: str) -> bool:
         for line in line.splitlines():
             # First, check if the old condition is still valid
-            if super().check_valid(line):
+            if Day02.check_valid(line):
                 return True
             # We might have to remove one of the values
             line_as_numbers = list(map(int, line.split()))
@@ -37,6 +38,6 @@ class Day02PartB(Day02, FileReaderSolution):
                 # Remove one of the numbers and see if it is valid now
                 line_to_test.pop(i)
                 line_str = " ".join(map(str, line_to_test))
-                if super().check_valid(line_str):
+                if Day02.check_valid(line_str):
                     return True
         return False

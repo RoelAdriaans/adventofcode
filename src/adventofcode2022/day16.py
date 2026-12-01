@@ -7,7 +7,7 @@ from adventofcode.utils.abstract import FileReaderSolution
 
 class Valve(NamedTuple):
     name: str
-    connections: list[str]
+    connections: tuple[str, ...]
     flow_rate: int
 
 
@@ -46,7 +46,7 @@ class Day16:
         self,
         current_valve: str,
         time: int,
-        open_valves: tuple[str] | None,
+        open_valves: tuple[str, ...],
         elephant=False,
     ):
         if time == 0:

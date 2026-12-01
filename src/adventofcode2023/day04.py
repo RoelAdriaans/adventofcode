@@ -51,7 +51,7 @@ class Day04PartB(Day04, FileReaderSolution):
     def solve(self, input_data: str) -> int:
         cards = [Card.from_string(line) for line in input_data.splitlines()]
         card_matches = [(card.cardnr, card.matches()) for card in cards]
-        card_counter = Counter()
+        card_counter: Counter[int] = Counter()
 
         # Prime the counter, we need at least 1 of every card
         for n in range(len(cards)):

@@ -3,7 +3,7 @@ from adventofcode.utils.abstract import FileReaderSolution
 
 class Day11:
     def __init__(self, size: int = 300):
-        self.grid = []
+        self.grid: list[list[int]] = []
         self.size = size
 
     @staticmethod

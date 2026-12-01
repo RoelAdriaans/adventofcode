@@ -65,7 +65,7 @@ class Day12PartA(Day12, FileReaderSolution):
             goal_test=self.goal_test,
             successors=self.neighbours,
         )
-        if shortest_node:
+        if isinstance(shortest_node, Node):
             path = Node.node_to_path(shortest_node)
             # Subtract the start and ending node
             return len(path) - 1
@@ -107,7 +107,7 @@ class Day12PartB(Day12, FileReaderSolution):
                 successors=self.neighbours,
             )
 
-            if shortest_node:
+            if isinstance(shortest_node, Node):
                 path = Node.node_to_path(shortest_node)
                 # Subtract the start and ending node, and compute the minimum value
                 shortest = min(len(path) - 1, shortest)

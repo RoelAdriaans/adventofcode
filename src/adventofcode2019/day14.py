@@ -177,7 +177,7 @@ class Day14PartA(Day14, FileReaderSolution):
 
 class Day14PartB(Day14, FileReaderSolution):
     def binary_search(
-        self, search: int = 1_000_000_000_000, factory: NanoFactory = None
+        self, search: int = 1_000_000_000_000, factory: NanoFactory | None = None
     ) -> int:
         """
         Implement a binary search to search for the magic number

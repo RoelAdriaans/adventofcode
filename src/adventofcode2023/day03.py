@@ -49,7 +49,7 @@ class Day03:
             return False
         return input_value != "."
 
-    def validate(self, digits, row, col) -> bool | Symbol:
+    def validate(self, digits, row, col) -> Symbol | None:
         """Validate if the digits in are real. If they are real, return a Symbol"""
         # If we end at column 5 with 3 digits, we need to check
         # (eg, col - len(digits) ...  col+1)
@@ -67,7 +67,7 @@ class Day03:
                 except IndexError:
                     # Index out of bounds, ignoring
                     pass
-        return False
+        return None
 
 
 class Day03PartA(Day03, FileReaderSolution):

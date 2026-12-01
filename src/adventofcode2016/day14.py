@@ -56,6 +56,7 @@ class Day14:
                 return True
             except ValueError:
                 return False
+        return False
 
     def brute_force(self, input_data: str, stretched: bool = False) -> int:
         self.stretched = stretched

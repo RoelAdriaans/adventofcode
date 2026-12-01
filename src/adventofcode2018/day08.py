@@ -2,20 +2,20 @@ from adventofcode.utils.abstract import FileReaderSolution
 
 
 class Node:
-    metadata: list = None
-    children: list = None
+    metadata: list[int]
+    children: list[Node]
 
-    def __init__(self, metadata=False):
+    def __init__(self, metadata: list[int] | None = None):
         self.children = []
         if not metadata:
             self.metadata = []
         else:
             self.metadata = metadata
 
-    def add_child(self, child: Node):
+    def add_child(self, child: Node) -> None:
         self.children.append(child)
 
-    def value(self):
+    def value(self) -> int:
         """Compute the value of this node, and it's children"""
         if len(self.children) == 0:
             return sum(self.metadata)
@@ -30,15 +30,18 @@ class Node:
 
 
 class Day08:
-    def __init__(self):
-        self.nodes = []
+    def __init__(self) -> None:
+        self.nodes: list[Node] = []
 
-    def parse_data(self, input_data: str) -> [int]:
+    def parse_data(self, input_data: str) -> list[int]:
         """Parse a string of numbers seperated by spaces, and return a list of ints"""
         return [int(numb) for numb in input_data.split(" ")]
 
     def create_nodes(
-        self, numbers: [int], read_position=0, parent_node: Node = False
+        self,
+        numbers: list[int],
+        read_position: int = 0,
+        parent_node: Node | None = None,
     ) -> int:
         qty_child_nodes = numbers[read_position]
         read_position += 1
@@ -46,7 +49,7 @@ class Day08:
         read_position += 1
 
         new_node = Node()
-        if parent_node:
+        if parent_node is not None:
             parent_node.add_child(new_node)
         # Go look at child nodes.
         for _ in range(qty_child_nodes):

@@ -148,13 +148,14 @@ class JokerHand(Hand):
     def find_indexes(string, search):
         return [i for i, ltr in enumerate(string) if ltr == search]
 
-    def _calculate_score(self, cards: str) -> Score:
+    @staticmethod
+    def _calculate_score(cards: str) -> Score:
         """Calculate the score, but then with a joker in it!"""
         # What to to:
         # I want to replace the Jokers to create the strongest card
         # What if: I just replace the jokers with A, K Q, T, ... 2
         # and calculate the highest score?
-        jokers = self.find_indexes(self.cards, "J")
+        jokers = JokerHand.find_indexes(cards, "J")
 
         if len(jokers) == 0:
             # If there are no jokers, don't replace

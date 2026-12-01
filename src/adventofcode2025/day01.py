@@ -26,12 +26,8 @@ class Day01PartB(Day01, FileReaderSolution):
         pointer = 50
         number_zero = 0
         for line in input_data.splitlines():
-            direction = line[0]
             number = int(line[1:])
-            if direction == "L":
-                direction = -1
-            else:
-                direction = 1
+            direction = -1 if line[0] == "L" else 1
             # Going to brute force this
             for i in range(number):
                 pointer = (pointer + direction) % 100

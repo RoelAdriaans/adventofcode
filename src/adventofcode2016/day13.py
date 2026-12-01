@@ -4,6 +4,7 @@ from functools import cache
 
 import attrs
 from adventofcodeutils.generic_search import Astar
+from adventofcodeutils.node import Node
 
 from adventofcode.utils.abstract import FileReaderSolution
 
@@ -88,7 +89,9 @@ class Day13PartA(Day13, FileReaderSolution):
             successors=m.successors,
             heuristic=Maze.manhattan_distance(m.goal),
         )
-        return len(path.node_to_path(path)) - 1
+        if path is None:
+            raise ValueError("No Path found!")
+        return len(Node.node_to_path(path)) - 1
 
     def solve(self, input_data: str) -> int:
         res = self.run_search(
