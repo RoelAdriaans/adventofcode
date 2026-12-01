@@ -19,8 +19,8 @@ class Day09:
         # I need to add current last one + previous last one and add that to previous
         differences.reverse()
         previous_add = 0
-        for idx, line in enumerate(differences[:-1]):
-            line.append(previous_add)
+        for idx, diff in enumerate(differences[:-1]):
+            diff.append(previous_add)
             previous_add = differences[idx + 1][-1] + previous_add
 
         return previous_add
@@ -29,13 +29,13 @@ class Day09:
         """Do the same as calculate_line but backwards..."""
         differences = self.create_differences(line)
         differences.reverse()
-        reversed_differences = []
-        for line in differences:
-            reversed_differences.append(list(reversed(line)))
+        reversed_differences: list[list[int]] = []
+        for diff in differences:
+            reversed_differences.append(list(reversed(diff)))
 
         previous_add = 0
-        for idx, line in enumerate(reversed_differences[:-1]):
-            line.append(previous_add)
+        for idx, diff in enumerate(reversed_differences[:-1]):
+            diff.append(previous_add)
             previous_add = reversed_differences[idx + 1][-1] - previous_add
 
         return previous_add

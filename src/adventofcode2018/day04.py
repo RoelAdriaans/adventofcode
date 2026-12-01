@@ -1,12 +1,13 @@
 import re
 from collections import Counter
+from typing import Any
 
 from adventofcode.utils.abstract import FileReaderSolution
 
 
 class Day4:
     @staticmethod
-    def split_line_into_sections(input_data: str) -> dict:
+    def split_line_into_sections(input_data: str) -> dict[str, Any]:
         """Split the input into sections we can use:
             [1518-11-01 00:00] Guard #10 begins shift
         year-month-day hour:minute
@@ -19,6 +20,10 @@ class Day4:
         time_result = re.match(date_pattern, input_data)
         guard_result = re.search(guard_pattern, input_data)
 
+        if time_result is None:
+            raise ValueError(f"Error during in {input_data}, no valid time")
+
+        guard: int | bool
         if guard_result:
             guard = int(guard_result["guard"])
             mode = "guard"
@@ -55,7 +60,7 @@ class Day4:
         return sorted_log_entries
 
     def parse_logs(self, log_entries):
-        guard_info = {}
+        guard_info: dict[int, list[list[int]]] = {}
         current_guard = 0
         sleep = 0
         for entry in log_entries:
@@ -74,7 +79,7 @@ class Day4:
     @staticmethod
     def determine_most_asleep_minute(guard_info: list) -> int:
         """Determine which minute this guard sleeps the most"""
-        minutes_slept = Counter()
+        minutes_slept: Counter[int] = Counter()
         for shift in guard_info:
             for minute in shift:
                 minutes_slept[minute] += 1
@@ -87,8 +92,8 @@ class Day4:
 class Day4PartA(Day4, FileReaderSolution):
     @staticmethod
     def determine_mostasleep(guard_info):
-        most_slept_guard = False
-        total_minutes_slept = False
+        most_slept_guard: int | bool = False
+        total_minutes_slept: int | bool = False
         for guard_id, minutes_slept in guard_info.items():
             # Get the minutes a guard slept. Subtract one, since we add all the minutes
             # but the minut the guard falls asleep doesn't found.
@@ -109,13 +114,13 @@ class Day4PartA(Day4, FileReaderSolution):
 
 class Day4PartB(Day4, FileReaderSolution):
     @staticmethod
-    def determine_most_asleep_same_minute(guard_info: dict) -> (int, int):
+    def determine_most_asleep_same_minute(guard_info: dict) -> tuple[Any, Any]:
         """
         Determine which guard is the most asleep at the same minute
         """
-        guard_most_slept_same_minute = False
-        times_that_guard_slept = False
-        minute_that_guard_slept = False
+        guard_most_slept_same_minute: Any = False
+        times_that_guard_slept: Any = False
+        minute_that_guard_slept: Any = False
         for guard_id, minutes_slept in guard_info.items():
             minute = Day4.determine_most_asleep_minute(minutes_slept)
             # Count how many minutes this guard slept at the specific minute

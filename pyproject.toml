@@ -35,6 +35,9 @@ dev = [
     "bandit>=1.9.4",
     "ruff>=0.17.6",
     "tox-uv>=1.37.10",
+    "mypy>=2.4.1",
+    "lxml>=6.2.1",
+    "types-requests>=2.33.0.20261030",
 ]
 
 [tool.uv]

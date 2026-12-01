@@ -15,10 +15,10 @@ class Day04PartA(Day04, FileReaderSolution):
             counter += line.count("SAMX")
 
         # Vertical
-        for line in list(map(list, zip(*lines))):
-            line = "".join(line)
-            counter += line.count("XMAS")
-            counter += line.count("SAMX")
+        for chars in zip(*lines):
+            column = "".join(chars)
+            counter += column.count("XMAS")
+            counter += column.count("SAMX")
 
         # Diagonal
         for h in range(len(lines)):

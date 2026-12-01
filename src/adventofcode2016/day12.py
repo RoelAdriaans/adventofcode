@@ -5,11 +5,11 @@ from adventofcode.utils.abstract import FileReaderSolution
 
 
 class Instruction(ABC):
-    instructions: dict[str, Instruction] = {}
+    instructions: dict[str, type[Instruction]] = {}
 
     # A register(or 2), that this instruction applies to
     register_1: str | None
-    register_2: str | None
+    register_2: str | int | None
     # A value related to this register (eg, increment by `value`, step by `value`)
     value: int | None
 
@@ -40,8 +40,9 @@ class Instruction(ABC):
 
         return instructions
 
+    @classmethod
     @abstractmethod
-    def _parse(self, instruction: str) -> Instruction:
+    def _parse(cls, instruction: str) -> Instruction:
         raise NotImplementedError
 
     @abstractmethod
@@ -73,8 +74,12 @@ class Copy(Instruction, mnemonic="cpy"):
             value = self.value
         else:
             # Copy value from register 2 into register 1
+            if not isinstance(self.register_2, str):
+                raise ValueError("register_2 must be a register name")
             value = instance.registers[self.register_2]
 
+        if self.register_1 is None:
+            raise ValueError("register_1 is required")
         instance.registers[self.register_1] = value
 
 
@@ -87,6 +92,8 @@ class Increment(Instruction, mnemonic="inc"):
         return cls(register_1=register_1)
 
     def execute(self, instance: Computer):
+        if self.register_1 is None:
+            raise ValueError("register_1 is required")
         instance.registers[self.register_1] += 1
 
 
@@ -99,6 +106,8 @@ class Decrement(Instruction, mnemonic="dec"):
         return cls(register_1=register_1)
 
     def execute(self, instance: Computer):
+        if self.register_1 is None:
+            raise ValueError("register_1 is required")
         instance.registers[self.register_1] -= 1
 
 
@@ -120,7 +129,12 @@ class JumpNotZero(Instruction, mnemonic="jnz"):
             return cls(register_1=compare, value=int(value))
 
     def execute(self, instance: Computer):
+        if self.value is None:
+            raise ValueError("value is required")
+        value: int
         if self.register_1 is None:
+            if not isinstance(self.register_2, int):
+                raise ValueError("register_2 must be a number")
             value = self.register_2
         else:
             value = instance.registers[self.register_1]

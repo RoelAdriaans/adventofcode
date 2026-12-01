@@ -5,6 +5,10 @@ from adventofcode.utils.abstract import FileReaderSolution
 
 
 class Day02:
+    @staticmethod
+    def test_valid_id(id_to_test: int) -> bool:
+        raise NotImplementedError
+
     def solve(self, input_data: str) -> int:
         ranges = input_data.split(",")
         invalid_id_accumulator = 0

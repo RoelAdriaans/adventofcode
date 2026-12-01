@@ -6,7 +6,7 @@ from adventofcode.utils.abstract import FileReaderSolution
 class GridPosition:
     """Define a simple position on the grid"""
 
-    def __init__(self, x: int, y: int, symbol: str, cart: MineCart = None):
+    def __init__(self, x: int, y: int, symbol: str, cart: MineCart | None = None):
         """
         Create a new position, based on position (`x`, `y`), and a symbol to
         specify the direction.
@@ -171,7 +171,7 @@ class Day13:
                 if not symbol.strip():
                     continue
                 if symbol in ("<", ">", "v", "^"):
-                    minecart = MineCart(
+                    minecart: MineCart | None = MineCart(
                         x, y, direction=Direction.sign_to_direction(symbol)
                     )
                     self.carts.append(minecart)
@@ -230,17 +230,17 @@ class Day13:
 
 
 class Day13PartA(Day13, FileReaderSolution):
-    def solve(self, input_data: str) -> tuple[int, int]:
+    def solve(self, input_data: str) -> tuple[int, int]:  # type: ignore[override]
         lines = input_data.splitlines()
         self.build_grid(lines=lines)
         while True:
             colission = self.tick()
-            if colission:
+            if isinstance(colission, tuple):
                 return colission
 
 
 class Day13PartB(Day13, FileReaderSolution):
-    def solve(self, input_data: str) -> tuple[int, int]:
+    def solve(self, input_data: str) -> tuple[int, int]:  # type: ignore[override]
         lines = input_data.splitlines()
         self.build_grid(lines=lines)
         return self.tick_until_one_left()

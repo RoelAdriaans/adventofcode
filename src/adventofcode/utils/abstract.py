@@ -33,11 +33,11 @@ class FileReaderSolution(AbstractSolution, ABC):
         """
         # Find the year from the class. Convert self to string, and extract the year
         # after <adventofcode1234>
-        year = re.findall(r"adventofcode(\d{4})", repr(self))
-        if not year:
+        years = re.findall(r"adventofcode(\d{4})", repr(self))
+        if not years:
             raise ValueError("Path not found")
         else:
-            year = int(year[0])
+            year = int(years[0])
         root_dir = Path(__file__).parent.parent.parent
         with open(
             root_dir / "adventofcodedata" / f"adventofcode{year}" / input_file

@@ -22,11 +22,12 @@ class HashMap:
     def hash(self) -> int:
         return Day15.calculate_hash(self.label)
 
-    def __eq__(self, other: HashMap | str) -> bool:
+    def __eq__(self, other: object) -> bool:
         if isinstance(other, str):
             return self.label == other
         elif isinstance(other, HashMap):
             return self.label == other.label
+        return NotImplemented
 
     def __repr__(self) -> str:
         return f"{self.label} {self.focal_length}"
@@ -104,5 +105,7 @@ class Day15PartB(Day15, FileReaderSolution):
         power = 0
         for box_number, box in enumerate(boxes, start=1):
             for slot, lens in enumerate(box, start=1):
+                if lens.focal_length is None:
+                    raise ValueError("Lens has no focal length")
                 power += box_number * slot * lens.focal_length
         return power

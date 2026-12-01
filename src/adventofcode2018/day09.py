@@ -4,11 +4,9 @@ from adventofcode.utils.abstract import FileReaderSolution
 
 
 class Day09:
-    players = None
-
-    def __init__(self):
-        self.players = Counter()
-        self.grid = deque()
+    def __init__(self) -> None:
+        self.players: Counter[int] = Counter()
+        self.grid: deque[int] = deque()
 
     def play_game(self, players, last_marble):
         """Compute the result from the number of `players` and the worth in points
@@ -59,17 +57,17 @@ class Day09:
 
 class Day09PartA(Day09, FileReaderSolution):
     def solve(self, input_data: str) -> int:
-        input_data = input_data.split()
-        players = int(input_data[0])
-        marble = int(input_data[6])
+        words = input_data.split()
+        players = int(words[0])
+        marble = int(words[6])
         score = self.compute_result(players=players, last_marble=marble)
         return score
 
 
 class Day09PartB(Day09, FileReaderSolution):
     def solve(self, input_data: str) -> int:
-        input_data = input_data.split()
-        players = int(input_data[0])
-        marble = int(input_data[6]) * 100
+        words = input_data.split()
+        players = int(words[0])
+        marble = int(words[6]) * 100
         score = self.compute_result(players=players, last_marble=marble)
         return score

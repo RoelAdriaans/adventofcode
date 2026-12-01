@@ -17,7 +17,7 @@ class Day17:
 
         intcode = IntCode()
         intcode.load_instructions(instructions)
-        chars = defaultdict(dict)
+        chars: defaultdict[int, dict[int, int]] = defaultdict(dict)
         try:
             row = 0
             col = 0

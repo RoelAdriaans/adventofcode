@@ -49,7 +49,7 @@ class Day10:
     grid: dict[tuple[int, int], str]
     max_row: int
     max_col: int
-    start_point = tuple[int, int]
+    start_point: tuple[int, int]
 
     def parse(self, input_data: str):
         self.grid = {}
@@ -64,7 +64,7 @@ class Day10:
     def find_path(self) -> list[tuple[int, int]]:
         # We know our startpoint, which nodes connect?
         # This is the opposite to the connections on a Tile
-        connections = []
+        connections: list[tuple[int, int]] = []
         for direction in [(1, 0, "N"), (0, 1, "W"), (-1, 0, "S"), (0, -1, "E")]:
             nb_rc = (
                 self.start_point[0] + direction[0],
@@ -88,12 +88,12 @@ class Day10:
                 self.start_point[1] + direction[1],
             ) in connections:
                 valid_directions.append(direction[2])
-        direction = "".join(valid_directions)
+        direction_name = "".join(valid_directions)
 
         try:
-            replacement = Tile[direction]
+            replacement = Tile[direction_name]
         except KeyError:
-            replacement = Tile[direction[::-1]]
+            replacement = Tile[direction_name[::-1]]
 
         self.grid[self.start_point] = replacement.value
 
@@ -117,10 +117,9 @@ class Day10:
                 # We have found the loop, nowhere to go
                 return path
 
-            next_step = next_step[0]
-            path.append(next_step)
-            visited.add(next_step)
-            cur_point = next_step
+            cur_point = next_step[0]
+            path.append(cur_point)
+            visited.add(cur_point)
 
         return path
 

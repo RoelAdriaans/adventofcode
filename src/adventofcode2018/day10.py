@@ -20,7 +20,9 @@ class Point:
         self.x += self.vel_x * seconds
         self.y += self.vel_y * seconds
 
-    def __eq__(self, other: Point) -> bool:
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Point):
+            return NotImplemented
         return (
             self.x == other.x
             and self.y == other.y
@@ -35,7 +37,7 @@ class Point:
 class Day10:
     def __init__(self):
         self.points = []
-        self.grid = {}
+        self.grid: dict | list = {}
 
     @staticmethod
     def parse_string(input_string: str):
@@ -47,6 +49,8 @@ class Day10:
         points_match = f"<{str_match},{str_match}>"
         regex = f"position={points_match} velocity={points_match}"
         matches = re.match(regex, input_string)
+        if matches is None:
+            raise ValueError(f"Invalid line: {input_string}")
         x = int(matches[1])
         y = int(matches[2])
         vel_x = int(matches[3])
