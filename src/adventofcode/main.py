@@ -27,7 +27,7 @@ load_dotenv()
 @click.option(
     "--year",
     default=lambda: os.environ.get("AOC_YEAR", datetime.now().year),
-    type=click.IntRange(2016, 2025),
+    type=click.IntRange(2016, 2026),
     help="The year to run. Defaults to current year. Can be overriden in .env "
     "by using value AOC_YEAR",
 )
@@ -277,7 +277,7 @@ def parse_result(html_doc):
     # Parse the result, and print the first main.article
     soup = BeautifulSoup(html_doc, "html.parser")
     result = []
-    for m in soup.main:
+    for m in soup.main or []:
         # Skip empty sections or java scripts
         if m == "\n" or "<script>" in str(m):
             continue

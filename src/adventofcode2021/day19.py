@@ -13,7 +13,7 @@ class Scanner(NamedTuple):
 
 
 class AxisInfo(NamedTuple):
-    axis: int
+    axis: str
     sign: int
     diff: int
 

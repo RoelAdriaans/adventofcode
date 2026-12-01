@@ -1,4 +1,5 @@
 from collections import Counter, namedtuple
+from typing import Any
 
 from adventofcode.utils.abstract import FileReaderSolution
 
@@ -6,8 +7,8 @@ Point = namedtuple("Point", "x y id")
 
 
 class Day06:
-    grid = None
-    points = None
+    grid: dict[int, dict[int, Any]] = {}
+    points: dict[int, Point] = {}
     max_x = 0
     max_y = 0
 
@@ -73,7 +74,7 @@ class Day06:
             if closest_point:
                 self.grid[x][y] = closest_point
 
-    def compute_closest_point(self, point: Point) -> [Point, bool]:
+    def compute_closest_point(self, point: Point) -> Point | bool:
         """
         For Point `point`, return the closest point. If multiple points
         have the same closest distance, we return False
@@ -82,7 +83,7 @@ class Day06:
         #   Check if there the lowest and lowest+1 doesn't have the same distance
         #   And return the distance if there is no tie, or return False
         min_distance = self.max_x + self.max_y
-        min_point = False
+        min_point: Point | bool = False
         for test_point in self.points.values():
             distance = self.compute_distance(
                 point.x, point.y, test_point.x, test_point.y
@@ -110,7 +111,7 @@ class Day06:
         :return:
         """
         # Loop over the grid, and do stuff;
-        point_cnt = Counter()
+        point_cnt: Counter[int] = Counter()
         for id in self.points:
             point_cnt[id] = 0
 

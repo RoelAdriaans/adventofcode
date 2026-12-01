@@ -57,7 +57,7 @@ class Day5PartB(Day5, FileReaderSolution):
 
     def solve(self, input_data: str) -> int:
         # Count the numbers
-        number_counts = Counter()
+        number_counts: Counter[str] = Counter()
         for letter in ascii_lowercase:
             reduced_string = Day5PartB.remove_and_react(input_data.strip(), letter)
             string_length = len(reduced_string)

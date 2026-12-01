@@ -15,8 +15,8 @@ class Elve:
 class Day14:
     """Day 14: Chocolate Charts"""
 
-    scoreboard = []
-    elves = []
+    scoreboard: list[int] = []
+    elves: list[Elve] = []
 
     def parse_data(self, input_data: str):
         """

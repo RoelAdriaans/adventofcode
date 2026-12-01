@@ -12,7 +12,7 @@ dependencies = [
     "beautifulsoup4>=4.15.0,<5",
     "tqdm>=4.70.1,<5",
     "attrs>=26.1.0,<27",
-    "numpy>=2.5.4,<3",
+    "numpy>=2.5.5,<3",
     "more-itertools>=11.2.1,<12",
     "regex-spm>=1.0.0,<2",
     "parse>=1.22.4,<2",
@@ -30,11 +30,14 @@ dev = [
     "pytest-cov>=7.1.0,<8",
     "pytest-xdist>=3.8.0,<4",
     "python-dotenv>=1.2.4,<2",
-    "tox>=4.67.13,<5",
+    "tox>=4.67.17,<5",
     "pre-commit>=4.7.0,<5",
     "bandit>=1.9.4",
-    "ruff>=0.17.4",
-    "tox-uv>=1.37.7",
+    "ruff>=0.17.6",
+    "tox-uv>=1.37.10",
+    "mypy>=2.4.1",
+    "lxml>=6.2.1",
+    "types-requests>=2.33.0.20261030",
 ]
 
 [tool.uv]
@@ -43,47 +46,11 @@ dev = [
 adventofcodeutils = { git = "https://github.com/RoelAdriaans/adventofcodeutils" }
 
 [tool.hatch.build.targets.sdist]
-include = [
-    "src/adventofcode",
-    "src/adventofcode2016",
-    "src/adventofcode2018",
-    "src/adventofcode2019",
-    "src/adventofcode2020",
-    "src/adventofcode2021",
-    "src/adventofcode2022",
-    "src/adventofcode2023",
-    "src/adventofcode2024",
-    "src/adventofcode2025",
-    "src/adventofcodedata",
-]
+include = ["src"]
 
 [tool.hatch.build.targets.wheel]
-include = [
-    "src/adventofcode",
-    "src/adventofcode2016",
-    "src/adventofcode2018",
-    "src/adventofcode2019",
-    "src/adventofcode2020",
-    "src/adventofcode2021",
-    "src/adventofcode2022",
-    "src/adventofcode2023",
-    "src/adventofcode2024",
-    "src/adventofcode2025",
-    "src/adventofcodedata",
-]
-
-[tool.hatch.build.targets.wheel.sources]
-"src/adventofcode" = "adventofcode"
-"src/adventofcode2016" = "adventofcode2016"
-"src/adventofcode2018" = "adventofcode2018"
-"src/adventofcode2019" = "adventofcode2019"
-"src/adventofcode2020" = "adventofcode2020"
-"src/adventofcode2021" = "adventofcode2021"
-"src/adventofcode2022" = "adventofcode2022"
-"src/adventofcode2023" = "adventofcode2023"
-"src/adventofcode2024" = "adventofcode2024"
-"src/adventofcode2025" = "adventofcode2025"
-"src/adventofcodedata" = "adventofcodedata"
+include = ["src"]
+sources = ["src"]
 
 [build-system]
 requires = ["hatchling"]

@@ -18,7 +18,7 @@ class Day02PartA(Day02, FileReaderSolution):
             game_id = int(parts[1])
             is_valid = True
             for number_idx in range(2, len(parts), 2):
-                colors = Counter()
+                colors: Counter[str] = Counter()
                 color_idx = number_idx + 1
                 colors[parts[color_idx]] += int(parts[number_idx])
 
@@ -43,10 +43,10 @@ class Day02PartB(Day02, FileReaderSolution):
             line = line.replace(":", "").replace(";", "").replace(",", "")
 
             parts = line.split()
-            max_colors = {
-                "red": False,
-                "green": False,
-                "blue": False,
+            max_colors: dict[str, int] = {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
             }
 
             for number_idx in range(2, len(parts), 2):

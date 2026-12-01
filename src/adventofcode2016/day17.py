@@ -92,6 +92,8 @@ class Day17PartA(Day17, FileReaderSolution):
             successors=m.successors,
             heuristic=Maze.manhattan_distance(m.goal),
         )
+        if path is None:
+            raise ValueError("No Path found!")
         return path.state.actual_path
 
 
@@ -104,4 +106,6 @@ class Day17PartB(Day17, FileReaderSolution):
             successors=m.successors,
             explore_all=True,
         )
+        if not isinstance(paths, set):
+            raise ValueError("No paths found")
         return max(len(node.state.actual_path) for node in paths)

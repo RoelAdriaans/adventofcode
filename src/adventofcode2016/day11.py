@@ -1,6 +1,8 @@
 import itertools
+from collections.abc import Sequence
 
 from adventofcodeutils.generic_search import BFS
+from adventofcodeutils.node import Node
 
 from adventofcode.utils.abstract import FileReaderSolution
 
@@ -18,7 +20,9 @@ class FacilityState:
         """
         self.floors = floors
 
-    def __eq__(self, other: FacilityState) -> bool:
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, FacilityState):
+            return NotImplemented
         return hash(self) == hash(other)
 
     def __hash__(self):
@@ -34,7 +38,7 @@ class FacilityState:
         return self.is_legal and all(len(floor) == 0 for floor in self.floors[:-1])
 
     @staticmethod
-    def _test_is_legal(floor: list[str]) -> bool:
+    def _test_is_legal(floor: Sequence[str]) -> bool:
         generators = {item.split()[0] for item in floor if item.endswith("generator")}
         chips = {item.split()[0] for item in floor if item.endswith("chip")}
 
@@ -71,7 +75,7 @@ class FacilityState:
                 return idx
         raise IndexError
 
-    def list_of_items_from_floor(self, floor: int) -> list[tuple[str]]:
+    def list_of_items_from_floor(self, floor: int) -> list[tuple[str, ...]]:
         """Take items from floor `floor`. Skip the elevator. Returns 1 or 2 items"""
 
         items = set(self.floors[floor])
@@ -199,6 +203,8 @@ class Day11PartA(Day11, FileReaderSolution):
             goal_test=FacilityState.goal_test,
             successors=FacilityState.successors,
         )
+        if not isinstance(path, Node):
+            raise ValueError("No Path found!")
         return len(path.node_to_path(path)) - 1
 
 
@@ -216,4 +222,6 @@ class Day11PartB(Day11, FileReaderSolution):
             goal_test=FacilityState.goal_test,
             successors=FacilityState.successors,
         )
+        if not isinstance(path, Node):
+            raise ValueError("No Path found!")
         return len(path.node_to_path(path)) - 1

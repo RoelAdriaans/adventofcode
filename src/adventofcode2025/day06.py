@@ -39,8 +39,8 @@ class Day06PartA(Day06, FileReaderSolution):
 
 class Day06PartB(Day06, FileReaderSolution):
     @staticmethod
-    def add_numbers(numbers: defaultdict, operator: str) -> int:
-        numbers = [int("".join(map(str, x))) for x in numbers.values()]
+    def add_numbers(columns: defaultdict[int, list[int]], operator: str | None) -> int:
+        numbers = [int("".join(map(str, x))) for x in columns.values()]
         if operator == "+":
             return sum(numbers)
         elif operator == "*":
@@ -57,8 +57,8 @@ class Day06PartB(Day06, FileReaderSolution):
 
         grand_total = 0
 
-        numbers = defaultdict(list)
-        operator = None
+        numbers: defaultdict[int, list[int]] = defaultdict(list)
+        operator: str | None = None
         for column in range(max_length - 1, -1, -1):
             _logger.debug("Processing column %d", column)
             # If this column is empty, add the numbers
