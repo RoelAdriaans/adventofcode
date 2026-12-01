@@ -43,47 +43,11 @@ dev = [
 adventofcodeutils = { git = "https://github.com/RoelAdriaans/adventofcodeutils" }
 
 [tool.hatch.build.targets.sdist]
-include = [
-    "src/adventofcode",
-    "src/adventofcode2016",
-    "src/adventofcode2018",
-    "src/adventofcode2019",
-    "src/adventofcode2020",
-    "src/adventofcode2021",
-    "src/adventofcode2022",
-    "src/adventofcode2023",
-    "src/adventofcode2024",
-    "src/adventofcode2025",
-    "src/adventofcodedata",
-]
+include = ["src"]
 
 [tool.hatch.build.targets.wheel]
-include = [
-    "src/adventofcode",
-    "src/adventofcode2016",
-    "src/adventofcode2018",
-    "src/adventofcode2019",
-    "src/adventofcode2020",
-    "src/adventofcode2021",
-    "src/adventofcode2022",
-    "src/adventofcode2023",
-    "src/adventofcode2024",
-    "src/adventofcode2025",
-    "src/adventofcodedata",
-]
-
-[tool.hatch.build.targets.wheel.sources]
-"src/adventofcode" = "adventofcode"
-"src/adventofcode2016" = "adventofcode2016"
-"src/adventofcode2018" = "adventofcode2018"
-"src/adventofcode2019" = "adventofcode2019"
-"src/adventofcode2020" = "adventofcode2020"
-"src/adventofcode2021" = "adventofcode2021"
-"src/adventofcode2022" = "adventofcode2022"
-"src/adventofcode2023" = "adventofcode2023"
-"src/adventofcode2024" = "adventofcode2024"
-"src/adventofcode2025" = "adventofcode2025"
-"src/adventofcodedata" = "adventofcodedata"
+include = ["src"]
+sources = ["src"]
 
 [build-system]
 requires = ["hatchling"]

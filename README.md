@@ -56,44 +56,29 @@ When the project supports modules this is probably no longer needed.
 
 ## Install
 
-Install the application with:
+Install the application with [uv](https://docs.astral.sh/uv/):
 
 ```
-poetry install
+uv sync
 ```
 
 ### Run
 
-Use `tox` to run the tests, run `adventofcode` to run the main application.
+Use `uv run tox` to run the tests (tox uses `tox-uv`), run `uv run adventofcode` to run the main application.
 
 ### Update dependencies
 
-For dependencies we use [Poetry Plugin: up](https://github.com/MousaZeidBaker/poetry-plugin-up).
-
-#### Installation
+Update the lock file to the latest compatible versions:
 
 ```shell
-poetry self add poetry-plugin-up
+uv lock --upgrade
+uv sync
 ```
 
-#### Usage
-
-The plugin provides an `up` command to update dependencies
+Upgrade a single package:
 
 ```shell
-poetry up --help
-```
-
-Update dependencies
-
-```shell
-poetry up
-```
-
-Update dependencies to latest available compatible versions
-
-```shell
-poetry up --latest
+uv lock --upgrade-package <package>
 ```
 
 ## Pre-commit
