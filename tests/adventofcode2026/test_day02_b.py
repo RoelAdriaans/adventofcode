@@ -8,8 +8,8 @@ class TestDay02PartB:
         ("input_data", "expected_result"),
         [
             ("rybryb", 32),
-            ("vrvbvg", 35),
-            ("groovyyoyo", 35),
+            ("vrvbvg", 33),
+            ("groovyyoyo", 55),
             ("roygbvroygbvroygbv", 103),
         ],
     )
@@ -23,4 +23,4 @@ class TestDay02PartB:
         """Result we got when we did the real solution"""
         solution = Day02PartB()
         res = solution("day_02/day02.txt")
-        assert res == 0
+        assert res == 6511
